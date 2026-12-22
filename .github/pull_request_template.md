@@ -1,33 +1,22 @@
-<!-- markdownlint-disable MD013 Line breaks on the bullet list lines are also present on the github renderer, therefore no line length limitation -->
-<!-- markdownlint-disable MD041 On the github PR template we want to start with '## Headline' -->
+## Summary
 
-## Notes for Reviewer
-<!-- Items in addition to the checklist below that the reviewer should look for -->
+<!-- Describe the change and its purpose. Include any notes for reviewers. -->
 
-## Pre-Review Checklist for the PR Author
+## Validation
 
-* [ ] PR title is short, expressive and meaningful
-* [ ] Commits are properly organized
-* [ ] Relevant issues are linked in the [References](#references) section
-* [ ] Tests are conducted
-* [ ] Unit tests are added
-
-## Checklist for the PR Reviewer
-
-* [ ] Commits are properly organized and messages follow [S-CORE commit guidelines](https://eclipse-score.github.io/score/main/contribute/contribution_request/index.html)
-* [ ] Unit tests have been written for new behavior
-* [ ] Public API is documented
-* [ ] PR title describes the changes
-
-## Post-review Checklist for the PR Author
-
-* [ ] All open points are addressed and tracked via issues
+<!-- List the tests or checks you ran, including commands and results.
+If you didn't run tests, explain why. -->
 
 ## References
 
-<!-- Use either 'Closes #123' or 'Relates to #123' to reference the corresponding issue. -->
+<!-- Link relevant issues. Use "Closes #123" for an issue this PR closes,
+or "Relates to #123" for a related issue. -->
 
-Closes # <!-- Add issue number after '#' -->
+## Author checklist
 
-<!-- markdownlint-enable MD041 -->
-<!-- markdownlint-enable MD013 -->
+- [ ] Use a short title that describes the change.
+- [ ] Organize commits and follow the
+      [S-CORE commit guidelines](https://eclipse-score.github.io/score/main/contribute/contribution_request/index.html).
+- [ ] Add tests for changed behavior, or explain why tests aren't applicable.
+- [ ] Document public API changes, if applicable.
+- [ ] Address review feedback or track outstanding points in issues.
