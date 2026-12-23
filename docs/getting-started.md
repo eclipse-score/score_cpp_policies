@@ -2,8 +2,9 @@
 
 If you use a Bazel C++ toolchain, this guide shows you how to add the
 `score_cpp_policies` GCC warning feature to an existing C++ workspace. Register
-the tested GCC 15.3.0 toolchain, enable the minimal warning set, and verify
-that Bazel passes the warning flags to the compiler. This quick start covers
+a GCC toolchain, enable the minimal warning set by default from `MODULE.bazel`,
+and verify that Bazel passes the warning flags to the compiler. The example
+uses GCC 15.3.0 but does not require that version. This quick start covers
 Linux on x86_64; it does not cover the full warning configuration or sanitizer
 setup.
 
@@ -35,7 +36,8 @@ To register and verify the warning feature, follow these steps:
 
 1. Add the policy module, toolchain modules, and GCC toolchain extension to
    your workspace's `MODULE.bazel`. This example registers the minimal warning
-   feature for GCC on Linux x86_64:
+   feature for GCC on Linux x86_64 and uses GCC 15.3.0; choose a version
+   appropriate for your environment:
 
    ```starlark
    bazel_dep(name = "score_cpp_policies", version = "POLICY_VERSION")
@@ -51,6 +53,9 @@ To register and verify the warning feature, follow these steps:
        extra_known_features = [
            "@score_cpp_policies//warnings/gcc/features:minimal_warnings",
        ],
+       extra_enabled_features = [
+           "@score_cpp_policies//warnings/gcc/features:minimal_warnings",
+       ],
        target_cpu = "x86_64",
        target_os = "linux",
        use_default_package = True,
@@ -61,10 +66,14 @@ To register and verify the warning feature, follow these steps:
 
    Replace `POLICY_VERSION` with a `score_cpp_policies` release available from
    your registry. Registering `minimal_warnings` makes it available to the
-   toolchain; it does not enable it.
+   toolchain, and `extra_enabled_features` enables it by default whenever this
+   toolchain is selected. If you choose a GCC version other than 15.3.0,
+   update the `version` value and use the matching platform and toolchain
+   labels in the build command.
 
 2. From your workspace root, build your C++ targets with the generated
-   toolchain and the `minimal_warnings` feature:
+   toolchain. The `minimal_warnings` feature is enabled by the toolchain
+   configuration:
 
    ```bash
    bazel build \
@@ -72,7 +81,6 @@ To register and verify the warning feature, follow these steps:
      @score_bazel_platforms//:x86_64-linux-gcc_15.3.0-posix \
      --extra_toolchains \
      @score_gcc_toolchain_15//:x86_64-linux-gcc_15.3.0 \
-     --features=minimal_warnings \
      //...
    ```
 
